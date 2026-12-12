@@ -16,7 +16,7 @@ export function createStudioServer({studio:initialStudio,keyReader=readKey,port=
   if(req.headers.origin&&req.headers.origin!==origin)return json(res,403,{error:'외부 사이트 요청은 허용하지 않습니다.'});
   try{
    const route=new URL(req.url,origin).pathname;
-   if(req.method==='GET'&&route==='/api/health')return json(res,200,{appId:'openai-image-studio',version:'1.2.1'});
+   if(req.method==='GET'&&route==='/api/health')return json(res,200,{appId:'openai-image-studio',version:'1.3.0'});
    if(req.method==='GET'&&route==='/api/state'){
     let configured=false;try{keyReader();configured=true;}catch{}
     return json(res,200,{token,configured,models:MODELS,sizes:SIZES,jobs:studio.jobs(),prompts:studio.catalog(),imports:listImports(studio),blocked:studio.blocked,runtime:{galleryRoot:studio.root,configFile:configPath()}});

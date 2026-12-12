@@ -7,7 +7,7 @@ Windows x64용 독립 Electron 앱입니다. OpenAI Images API로 직접 생성,
 1. [Releases](https://github.com/cokeinthebox/openai-image-studio/releases/latest)에서 Windows x64 ZIP 전체를 풀고 **Image Studio Community.exe**를 실행합니다. Node.js 설치가 필요 없습니다. 코드는 서명되지 않았습니다.
 2. **API 키 파일 선택**에서 본인의 키만 적힌 로컬 텍스트 파일을 선택합니다. OPENAI_API_KEY 또는 OPENAI_API_KEY_FILE 환경 변수가 파일 설정보다 우선합니다.
 3. **API 연결 확인**으로 모델 목록을 조회하세요. gpt-image-2.6-sunburst 또는 gpt-image-2.6-flare에 접근 가능한 계정과 API 결제가 필요합니다.
-4. **직접 생성**에서 한 장을 만들거나 MD를 놓습니다. **자동 생성이 기본으로 켜져 있어 새 프롬프트마다 유료 요청을 보냅니다.** 먼저 확인하려면 파일 추가 전에 자동 생성을 끄세요.
+4. **직접 입력**에서 한 장을 만들거나 **MD 일괄**에 파일을 놓습니다. 왼쪽 아래 설정에서 키와 저장 위치를 관리합니다. 최근 작업을 선택하면 크게 표시되고 미리보기를 누르면 원본이 열립니다. **자동 생성이 기본으로 켜져 있어 새 프롬프트마다 유료 요청을 보냅니다.** 먼저 확인하려면 파일 추가 전에 자동 생성을 끄세요.
 
 [MD 예제](references/example.md)를 참고하세요. 파일당 4MB와 1,000개까지 지원합니다. 기존 접수와 동일한 설정 및 내용은 건너뜁니다. 일시 정지와 취소는 대기 작업에 적용됩니다.
 

@@ -7,3 +7,33 @@
 select:focus,input:focus,textarea:focus{border-color:#c0abff}
 ::placeholder{color:#a09eaf}
 :root{scrollbar-color:#555461 #1e1e24}
+body{--base:#151826;--dark:#0d1019;--card:#202537;--line:#30374b;--muted:#a1abc1;--accent:#bda5ff;background:var(--base);color:#f5f6fc;font:14px "Segoe UI","Malgun Gothic",sans-serif;height:100dvh;overflow:hidden;display:grid;grid-template:48px minmax(0,1fr)/80px minmax(0,1fr);scrollbar-color:#343b52 transparent;scrollbar-width:thin}
+button{color:inherit;border:none;background:none;padding:0}button:hover{color:var(--accent)}svg{width:22px;height:22px;vertical-align:middle}.appbar{grid-column:1/-1;background:var(--dark);border:0;padding:0 18px}.brand{display:flex;align-items:center;gap:10px;font-size:16px}.brand b{color:var(--accent);font-size:13px;letter-spacing:0}.brand i{width:26px;height:26px;border-radius:50%;background:repeating-conic-gradient(#d9ccff 0deg 19deg,#8464dc 19deg 45deg);position:relative}.brand i:after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--dark)}
+#connection,.pill{color:var(--accent);background:#282239;padding:9px 16px;border-radius:24px;font-weight:600}
+nav{background:var(--dark);flex-direction:column;gap:5px;padding:12px 10px;align-items:stretch}.nav{padding:12px 0;color:#97a1ba;font-size:11px;font-weight:600;border-radius:16px}.nav svg{display:block;margin:0 auto 6px}.nav.active{background:#22273a;color:#fff}.nav.active svg{color:var(--accent)}.nav:last-child{margin-top:auto}
+.desk{display:grid;grid-template-columns:clamp(350px,31vw,440px) minmax(0,1fr);min-height:0}
+.panel{display:flex;flex-direction:column;min-height:0}.scroll{overflow:auto;padding:30px 26px 28px 32px;flex:1;scrollbar-gutter:stable}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:23px;letter-spacing:-1px;margin:0}.pill{font-size:12px;color:white;background:#2b3146;display:flex;gap:8px;align-items:center}.pill svg{width:16px;height:16px}.intro{color:var(--muted);font-size:13px;line-height:1.65;margin:6px 0 16px}.intro button{color:var(--accent);font-weight:700}
+#generate{background:var(--card);border-radius:16px;overflow:hidden}#generate:focus-within{box-shadow:0 0 0 1px var(--accent)}
+textarea{display:block;background:transparent;color:#fff;padding:17px;border:0;min-height:125px;height:clamp(145px,26vh,290px);font:500 15px/1.6 "Segoe UI","Malgun Gothic",sans-serif}
+.name{border-top:1px solid var(--line);display:flex;align-items:center;padding:0 16px;color:var(--muted);font-size:12px}#direct-name{background:none;border:0;margin:0;padding:13px 0;font-size:13px}#generate :focus{outline:0}
+.models{margin:24px 0 12px;font-size:13px}.models small{color:var(--muted);margin-left:10px}
+#choices{margin-bottom:21px}#choices button{position:relative;background:var(--card);border-radius:16px;padding:16px;text-align:left;font-size:15px;line-height:1.55;font-weight:700;border:2px solid transparent}
+#choices button:after{content:"";position:absolute;right:13px;top:17px;border:2px solid #56617e;border-radius:50%;width:12px;height:12px}
+#choices button[aria-pressed=true]{border-color:var(--accent);background:#2c2e46}
+#choices button[aria-pressed=true]:after{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px #2c2e46}
+#choices small{display:block;font-size:12px;color:#b3bbd0;margin-top:4px;font-weight:400}
+select,input[type=search],.quiet{background:var(--card);color:#e5e9f6;border:1px solid var(--line);border-radius:10px}label:not(.switch){color:#d4daed;margin-bottom:15px}select{font-size:13px}
+footer{border-top:1px solid var(--line);padding:16px 24px 22px 32px}footer .row{color:var(--muted);font-size:12px;margin-bottom:14px}footer b{color:#eeeefa;font-size:14px}footer .primary{width:100%;border-radius:40px;height:54px;background:var(--accent);color:#181226}footer svg{width:18px;margin-right:9px}kbd{background:#0002;padding:2px 6px;border-radius:6px;font-size:11px;margin-left:5px}
+main{padding:30px 32px 20px 14px;min-height:0;overflow:auto}.stage{display:grid;height:100%;grid-template-rows:minmax(0,1fr) 54px clamp(74px,12vh,116px)}
+#canvas{background:var(--dark);border-radius:24px;display:grid;place-items:center;position:relative;overflow:hidden}
+#original{position:absolute;inset:24px;display:flex;align-items:center;justify-content:center}#hero{max-height:100%;max-width:100%;border-radius:16px;object-fit:contain}
+#placeholder{text-align:center;color:var(--muted);font-size:13px}#placeholder h2{color:#e4e7f7;font-size:18px;margin:18px 0 0}#placeholder svg{width:56px;height:56px;stroke-width:1;color:var(--accent)}
+#job-state{position:absolute;bottom:20px;background:#20263bed;border-radius:14px;padding:12px 18px;max-width:90%}
+.recent{font-size:13px}.recent button{color:#b1bbd3;font-size:12px}
+#strip{display:flex;gap:12px;overflow-x:auto;padding:0 0 8px;align-items:center;color:var(--muted)}#strip button{height:100%;aspect-ratio:0.72;flex:none;overflow:hidden;border-radius:12px;border:2px solid #34394a}#strip button.chosen{border-color:#efe9ff}#strip img{width:100%;height:100%;object-fit:cover}
+body[data-page=direct] :is(#add-md,#batches),body[data-page=create] :is(#submit,.stage),body:is([data-page=gallery],[data-page=settings]) .desk{display:none}
+#view-gallery,#view-settings{padding:32px;overflow:auto}#view-settings{max-width:600px;width:100%}.results{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.result img{cursor:pointer}.result,.empty-work,.batch-card,.dropzone{background:var(--card);border-radius:16px}.dropzone{padding:24px 10px}.dropzone h2{font-size:16px}.workflow-bar{display:block}.workflow-bar p{margin-top:9px}.batch-actions{flex-wrap:wrap}
+dialog{width:min(510px,90%);padding:24px;background:var(--base);border:1px solid var(--line);border-radius:20px;color:white}dialog::backdrop{background:#03040abc}dialog h2{margin:0;font-size:18px}#close{font-size:26px}#search{margin:20px 0}.presets{grid-template-columns:1fr;max-height:52vh}.preset{text-align:left;font-size:14px}.toast{left:50%;right:auto;transform:translateX(-50%);max-width:80%;pointer-events:none}
+@media(max-width:1100px){.scroll,footer{padding-left:18px;padding-right:14px}#choices button{font-size:13px;padding:13px 10px}#choices button:after{right:8px;top:15px}main{padding:18px 18px 14px 10px}body{grid-template-columns:70px minmax(0,1fr)}nav{padding:10px 5px}}
+@media(max-width:760px){body{overflow:auto;display:block}.appbar{height:48px}#connection{display:block;font-size:10px}nav{flex-direction:row;justify-content:space-around}.nav{padding:8px 12px}.desk{display:block}.scroll{overflow:visible}.stage{height:70vh}main{padding:14px}}

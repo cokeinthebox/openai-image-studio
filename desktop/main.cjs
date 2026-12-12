@@ -8,7 +8,7 @@ const locked=app.requestSingleInstanceLock();if(!locked)app.quit();
 app.on('second-instance',()=>{if(window){if(window.isMinimized())window.restore();window.show();window.focus();}});
 async function state(){const r=await fetch(origin+'/api/state',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('생성기 연결을 확인하세요.');return r.json();}
 async function api(route,data){const s=await state();const r=await fetch(origin+route,{method:'POST',headers:{'Content-Type':'application/json','X-Studio-Token':s.token},body:JSON.stringify(data)});const v=await r.json();if(!r.ok)throw Error(v.error||'설정을 저장하지 못했습니다.');return v;}
-async function health(){try{const r=await fetch(origin+'/api/health',{signal:AbortSignal.timeout(1000)});const value=await r.json();return r.ok&&value.appId==='openai-image-studio'&&value.version==='1.2.1';}catch{return false;}}
+async function health(){try{const r=await fetch(origin+'/api/health',{signal:AbortSignal.timeout(1000)});const value=await r.json();return r.ok&&value.appId==='openai-image-studio'&&value.version==='1.3.0';}catch{return false;}}
 function readConfig(file){try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{return {};}}
 function saveConfig(file,value){fs.mkdirSync(path.dirname(file),{recursive:true});const tmp=file+'.tmp';fs.writeFileSync(tmp,JSON.stringify(value,null,2));fs.renameSync(tmp,file);}
 async function ensureConfig(){
@@ -58,7 +58,7 @@ async function onClose(event){
 }
 async function boot(){
  await ensureConfig();await startBackend();setupIPC();
- window=new BrowserWindow({width:1380,height:940,minWidth:850,minHeight:650,show:false,title:'빛의 기록 · Image Studio',backgroundColor:'#16161a',icon:path.join(root,'desktop/icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
+ window=new BrowserWindow({width:1380,height:940,minWidth:850,minHeight:650,show:false,title:'빛의 기록 · Image Studio',backgroundColor:'#10121b',icon:path.join(root,'desktop/icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
  window.webContents.setWindowOpenHandler(({url})=>{popup(url);return {action:'deny'};});
  window.webContents.on('will-navigate',(event,url)=>{if(new URL(url).origin!==origin)event.preventDefault();});
  window.webContents.session.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
