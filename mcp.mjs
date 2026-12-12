@@ -16,7 +16,7 @@ async function api(route,method='GET',data) {
   const state=await connect();const response=await fetch(base+route,{method,headers:{'Content-Type':'application/json','X-Studio-Token':state.token},body:data?JSON.stringify(data):undefined});
   const result=await response.json();if(!response.ok) throw Error(result.error || '요청 실패');return result;
 }
-const server=new McpServer({name:'openai-image-studio',version:'1.2.0'});
+const server=new McpServer({name:'openai-image-studio',version:'1.2.1'});
 const output=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}]});
 function tool(name,description,schema,fn,readOnly=false) {
   server.registerTool(name,{description,inputSchema:schema,annotations:{readOnlyHint:readOnly,destructiveHint:false,idempotentHint:readOnly,openWorldHint:!readOnly}},async args=>{try {return output(await fn(args));} catch {return {isError:true,content:[{type:'text',text:'작업에 실패했습니다. 생성기 화면에서 설정과 상태를 확인하세요.'}]};}});

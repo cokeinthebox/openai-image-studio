@@ -1,6 +1,6 @@
 {
   "name": "openai-image-studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Local OpenAI API image studio with Electron and MCP",
   "author": "Image Studio",
   "main": "desktop/main.cjs",
