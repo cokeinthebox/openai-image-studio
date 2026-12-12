@@ -1,0 +1,13 @@
+node_modules/
+release/
+*.log
+.env*
+*.local.*
+*.tmp
+*.pem
+*.key
+*.txt
+*.zip
+*.exe
+Library/
+.cache/

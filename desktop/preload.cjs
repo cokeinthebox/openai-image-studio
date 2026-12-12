@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('imageStudioDesktop',Object.freeze({selectKey:()=>ipcRenderer.invoke('studio:selectKey'),selectGallery:()=>ipcRenderer.invoke('studio:selectGallery'),openStorage:()=>ipcRenderer.invoke('studio:openStorage'),chooseMarkdown:()=>ipcRenderer.invoke('studio:chooseMarkdown'),onMarkdown:callback=>{const handler=(_event,files)=>callback(files);ipcRenderer.on('studio:markdown-files',handler);return ()=>ipcRenderer.removeListener('studio:markdown-files',handler);}}));
